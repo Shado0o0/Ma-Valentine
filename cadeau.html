@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Choisis ton cadeau 🎁</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      transition: opacity 1s ease;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .fade-out {
+      opacity: 0;
+    }
+    .heart-image {
+     width: 150px;
+    height: 150px;
+    cursor: pointer;
+    gap: 50px;
+    margin: auto;
+    padding: auto;
+    transition: transform 2s ease;
+  }
+
+  .heart-image:hover {
+    transform: scale(1.1);
+  }
+
+  /* cœur animé qui apparaît au clic */
+  .heart-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 999;
+    transition: transform 3s ease, opacity 3s ease;
+    opacity: 0;
+  }
+
+  .heart-overlay.active {
+    transform: translate(-50%, -50%) scale(20);
+    opacity: 1;
+    transition: transform 3s ease, opacity 3s ease;
+  }
+    
+  </style>
+</head>
+
+<body>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <h1 style=" margin-bottom: 500px; margin-right: 200px;">Choisis ton cadeau 💝  :</h1>
+
+  <div class="gifts">
+    <img src="img/gift.png" alt="Cadeau" id="heartBtn" class="heart-image" >
+    <img src="img/gift.png" alt="Cadeau" id="heartBtn2" class="heart-image" >
+    <img src="img/gift.png" alt="Cadeau" id="heartBtn3" class="heart-image" >
+  </div>
+ 
+  <div class="heart-overlay" id="heartOverlay">
+    <svg viewBox="0 0 100 100" width="100" height="100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50,85 C20,70 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 80,70 50,85Z" fill="#ff4d6d" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="heart-overlay" id="heartOverlay2">
+    <svg viewBox="0 0 100 100" width="100" height="100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50,85 C20,70 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 80,70 50,85Z" fill="#ff4d6d" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="heart-overlay" id="heartOverlay3">
+    <svg viewBox="0 0 100 100" width="100" height="100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50,85 C20,70 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 80,70 50,85Z" fill="#ff4d6d" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <p style="color: #ffbed5; font-size: 20px; text-align: left; margin-top: 50vh;">Je t'aime mon amoureuse 💖</p>
+ <br>
+ <img src="img/nounours.gif" alt="nounours" style="align-items: end;" >
+<script src="cadeau.js"></script>
+
+<script>
+  function setupGiftListener(btnId, overlayId, giftPage) {
+    const heartBtn = document.getElementById(btnId);
+    const heartOverlay = document.getElementById(overlayId);
+
+    heartBtn.addEventListener('click', () => {
+      heartOverlay.classList.add('active'); // lance l'animation
+      setTimeout(() => {
+        window.location.href = giftPage; // après zoom, changement de page
+      }, 1000); // correspond à la durée de l'animation
+    });
+  }
+
+  setupGiftListener('heartBtn', 'heartOverlay', 'gift1.html');
+  setupGiftListener('heartBtn2', 'heartOverlay2', 'gift2.html');
+  setupGiftListener('heartBtn3', 'heartOverlay3', 'gift3.html');
+</script>
+</body>
+
+</html>
+
+<!-- 
+onclick="window.location.href='gift1.html'"

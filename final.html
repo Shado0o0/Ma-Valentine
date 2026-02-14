@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ton cadeau 💖</title> 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+</div>
+
+  <h1>Tu as choisi :</h1>
+  <h2 id="resultat"></h2>
+
+  <script>
+    const cadeau = localStorage.getItem("cadeauChoisi");
+    document.getElementById("resultat").innerText = cadeau;
+  </script>
+<p style ="color: #ffbed5; font-size: 20px; text-align: left; margin-top: 50vh;">Je t'aime mon amoureuse💖</p>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<html>
+
+<head>
+  <title>Ma Valentine 💘</title>
+  <link rel="stylesheet" href="style.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <h1 style = "margin-top: 20px;">Veux-tu être ma Valentine ? 💖</h1>
+  
+
+  <button id="yes" onclick="window.location.href='cadeau.html'" style ="margin-left: -250px;">Oui 💕</button>
+
+  <button id="no">Non 😢</button>
+  <br>
+
+  <img src="img/nounours.gif" alt="nounours" >
+  <p style="color: #ffbed5; font-size: 20px; text-align: left; margin-top: 50vh;">Je t'aime mon amoureuse 💖</p>
+
+
+  <script>
+
+    const noBtn = document.getElementById("no");
+
+    /* Quand la souris passe dessus */
+    noBtn.addEventListener("mouseenter", function () {
+
+      // Largeur et hauteur de la fenêtre
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      // Position aléatoire
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+  </script>
+
+</body>
+
+</html>
